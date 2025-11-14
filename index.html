@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Magical Hug & Song for Roro! 🎶</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Styles */
+        :root {
+            --pink-light: #fff0f3; 
+            --pink-medium: #ffc2d1; 
+            --pink-dark: #ff8fa3; 
+            --lilac-accent: #e0bbe4; 
+            --yellow-sun: #ffe08c; 
+            --text-color: #4b4b4b; 
+            --header-color: #c90066; 
+            --font-main: 'Comfortaa', cursive, sans-serif;
+            --font-accent: 'Pacifico', cursive;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--lilac-accent) 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* Sparkle Animation (kept for magic) */
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            background-color: #fff;
+            opacity: 0;
+            animation: sparkle-float linear infinite;
+            border-radius: 50%;
+            box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes sparkle-float {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px 50px;
+            border-radius: 35px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+            max-width: 550px;
+            width: 100%;
+            border: 6px solid var(--pink-medium);
+            position: relative; 
+            z-index: 1; 
+        }
+
+        h1 {
+            font-family: var(--font-accent);
+            color: var(--header-color);
+            font-size: 3.5em; 
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 3px rgba(255, 194, 209, 0.7);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: var(--font-main);
+            color: var(--pink-dark);
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+
+        /* Buttons Container */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Space between buttons */
+            margin-top: 15px;
+        }
+
+        /* Main Magic Button */
+        #dispenseButton {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px var(--header-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        #dispenseButton:hover {
+            background-color: var(--header-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px var(--header-color);
+        }
+
+        #dispenseButton:active {
+            box-shadow: 0 3px var(--header-color);
+            transform: translateY(3px);
+        }
+
+        /* Music Button Styling */
+        #musicButton {
+            background-color: var(--lilac-accent);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px #a084a8; /* Darker lilac shadow */
+            flex-shrink: 0; /* Prevents button from shrinking */
+        }
+
+        #musicButton:hover {
+            background-color: #a084a8;
+        }
+
+        #musicButton:active {
+            box-shadow: 0 1px #a084a8;
+            transform: translateY(2px);
+        }
+
+        /* The Sunshine Note Display */
+        #noteDisplay {
+            margin-top: 35px;
+            min-height: 120px;
+            padding: 25px;
+            background-color: var(--yellow-sun);
+            border-radius: 20px;
+            border: 4px dotted var(--pink-medium);
+            color: var(--text-color);
+            font-size: 1.4em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+        }
+
+        .fade-in {
+            opacity: 1 !important;
+        }
+
+        /* Music Controls - Hidden */
+        #backgroundMusic {
+            display: none; 
+        }
+        
+        /* Message at the bottom */
+        .closing-message {
+            margin-top: 45px;
+            font-size: 1em;
+            color: var(--text-color);
+            font-weight: 700;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
+        }
+        .closing-message span {
+            color: var(--header-color);
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="sparkle-container" id="sparkleContainer"></div>
+
+    <div class="container">
+        <h1>For My Dearest Roro!</h1>
+        <h2>A special delivery of love, just for you! 💌</h2>
+
+        <p>
+            My sweet Roro. I know your heart feels heavy and your body aches. It's totally okay to feel overwhelmed right now, but please, please remember how incredibly cherished and loved you are.
+        </p>
+        
+        <p>
+            You are my sunshine, my moon, and all my stars. 🌟 First, click the little **Note** button to start the music!
+        </p>
+
+        <div class="button-group">
+            <button id="musicButton" onclick="toggleMusic()">
+                🎶
+            </button>
+            <button id="dispenseButton" onclick="dispenseNote()">
+                **Unwrap Your Surprise!** 🎀
+            </button>
+        </div>
+
+        <div id="noteDisplay">
+            *Give the button a little tap for your first message!*
+        </div>
+        
+        <p class="closing-message">
+            Sending you the biggest, warmest, softest virtual hug. I love you, <span>Roro</span>! ❤️
+        </p>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="Albumaty.Com_abd_almgyd_abd_allh_ttnfsk_dnyay.mp3" type="audio/mpeg"> 
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- Sparkle Animation JS ---
+        const sparkleContainer = document.getElementById('sparkleContainer');
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.width = Math.random() * 8 + 4 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDuration = Math.random() * 5 + 5 + 's';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            sparkleContainer.appendChild(sparkle);
+
+            sparkle.addEventListener('animationend', () => {
+                sparkle.remove();
+            });
+        }
+        setInterval(createSparkle, 300); 
+
+        // --- Music Control JS ---
+        function toggleMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const musicButton = document.getElementById('musicButton');
+
+            if (music.paused) {
+                music.play();
+                musicButton.innerHTML = "⏸️"; // Change to pause icon
+                alert("Music playing! Enjoy the soothing sound of Titnaffasak Dunyay 🎶");
+            } else {
+                music.pause();
+                musicButton.innerHTML = "🎶"; // Change back to music icon
+            }
+        }
+
+        // --- Sunshine Notes & Confetti JS ---
+        const sunshineNotes = [
+            "My dearest Roro, you are the most radiant star! ✨ It's okay to feel dim sometimes, but never forget your sparkle.",
+            "You are not alone. I'm literally here for you, always. We're going to cuddle, laugh, and eat all the snacks SOON! 🍕",
+            "Think of this as a super-powered, virtual hug that lasts all day! Feel my arms around you. 🤗",
+            "Your strength and kindness inspire me every single day. You've got this, my love! ❤️",
+            "Remember that time we [INSERT A CUTE, SHARED MEMORY HERE]? Let's make a dozen more soon!",
+            "Take a deep breath. You are safe, you are loved, and you are perfect just the way you are. 🌸",
+            "Sending a special little helper to chase away any aches and worries. Imagine a tiny fairy massaging your shoulders! ✨",
+            "You are a treasure, Roro. Keep shining, even if it's just a tiny glimmer today. That's more than enough. 💖"
+        ];
+        
+        function dispenseNote() {
+            const messageElement = document.getElementById('noteDisplay');
+            
+            messageElement.classList.remove('fade-in');
+            
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * sunshineNotes.length);
+                messageElement.innerHTML = sunshineNotes[randomIndex];
+                messageElement.classList.add('fade-in');
+                
+                document.getElementById('dispenseButton').innerHTML = "More Magic! ✨";
+            }, 400); 
+        }
+    </script>
+</body>
+</html>
